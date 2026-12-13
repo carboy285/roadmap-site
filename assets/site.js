@@ -1,57 +1,109 @@
 (() => {
-  const root = document.documentElement;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const email = window.ROADMAP_SUPPORT_EMAIL?.trim();
+  if (email) {
+    document.querySelectorAll("[data-support]").forEach(el => {
+      const link = document.createElement("a");
+      link.href = "mailto:" + email;
+      link.textContent = email;
+      el.replaceWith(link);
+    });
+    const request = document.querySelector("#request");
+    if (request) request.href = "mailto:" + email + "?subject=" + encodeURIComponent("Roadmap early access") +
+      "&body=" + encodeURIComponent("Hi Roadmap, I’d like to try the app. Please let me know when early access opens.");
+  }
 
-  // Support address: filled from config.js, with a plain-text fallback.
-  const email = (window.ROADMAP_SUPPORT_EMAIL || "").trim();
-  document.querySelectorAll("[data-support]").forEach((el) => {
-    if (email.includes("@")) {
-      const a = document.createElement("a");
-      a.href = "mailto:" + email;
-      a.textContent = email;
-      el.replaceWith(a);
-    } else {
-      el.textContent = "the support contact on Roadmap’s App Store page";
+  const menu = document.querySelector(".menu");
+  const toggle = open => {
+    menu.setAttribute("aria-expanded", String(open));
+    document.querySelector("#links").classList.toggle("open", open);
+  };
+  menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) toggle(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      toggle(false);
+      menu.focus();
     }
   });
 
-  // Scroll reveal.
-  const items = document.querySelectorAll(".reveal");
-  if (items.length && "IntersectionObserver" in window && !calm) {
-    root.classList.add("js");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach((el) => io.observe(el));
+  const trail = document.querySelector("#trail");
+  if (!trail) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const length = trail.getTotalLength();
+  const covered = document.querySelector(".covered");
+  const pin = document.querySelector("#pin");
+  const done = document.querySelector("#done");
+  const tasks = [
+    ["Solve equations 4–6", "Algebra II · 20 min"],
+    ["Outline your argument", "U.S. History · 25 min"],
+    ["Organize lab notes", "Biology · 15 min"],
+    ["Summit reached!", "That’s an hour of work done."]
+  ];
+  let step = 0, distance = 0, frame;
+  covered.style.strokeDasharray = length;
+  function draw(value) {
+    distance = value;
+    const point = trail.getPointAtLength(value);
+    covered.style.strokeDashoffset = length - value;
+    pin.setAttribute("transform", "translate(" + point.x + " " + point.y + ")");
   }
+  draw(0);
+  done.onclick = () => {
+    step = (step + 1) % tasks.length;
+    document.querySelector("#progress").textContent = "Today · " + step + " of 3 complete";
+    document.querySelector("#task").textContent = tasks[step][0];
+    document.querySelector("#course").textContent = tasks[step][1];
+    done.firstChild.textContent = step === 3 ? "Replay " : "Check off ";
+    done.lastElementChild.textContent = step === 3 ? "↺" : "✓";
+    cancelAnimationFrame(frame);
+    const start = performance.now(), from = distance, to = length * step / 3;
+    function climb(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 1050));
+      draw(from + (to - from) * (1 - Math.cos(Math.PI * t)) / 2);
+      if (t < 1) frame = requestAnimationFrame(climb);
+    }
+    if (calm.matches || !step) draw(to);
+    else frame = requestAnimationFrame(climb);
+  };
+  document.querySelector(".try").onclick = e => {
+    e.preventDefault();
+    done.focus({preventScroll:true});
+    document.querySelector("#demo").scrollIntoView({block:"nearest"});
+    if (!calm.matches) done.animate([{transform:"scale(1)"},{transform:"scale(1.1)"},{transform:"scale(1)"}],500);
+  };
 
-  // Nav turns to material only once content scrolls under it.
-  const nav = document.querySelector(".nav");
-  let ticking = false;
-  const edge = () => { nav.classList.toggle("scrolled", scrollY > 8); ticking = false; };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(edge); } }, { passive: true });
-  edge();
-
-  // Interactive demo: tap a step, the ring follows.
-  const steps = document.querySelectorAll(".step");
-  const fill = document.querySelector(".ring .fill");
-  const label = document.querySelector(".ring b");
-  const left = document.querySelector("[data-left]");
-  if (steps.length && fill) {
-    const C = 2 * Math.PI * 21;
-    fill.style.strokeDasharray = C;
-    const paint = () => {
-      const done = [...steps].filter((s) => s.getAttribute("aria-pressed") === "true").length;
-      fill.style.strokeDashoffset = C * (1 - done / steps.length);
-      label.textContent = done + "/" + steps.length;
-      if (left) left.textContent = done === steps.length ? "All done for today" : (steps.length - done) + " steps left today";
-    };
-    steps.forEach((s) => s.addEventListener("click", () => {
-      s.setAttribute("aria-pressed", s.getAttribute("aria-pressed") === "true" ? "false" : "true");
-      paint();
-    }));
-    paint();
+  const chapters = document.querySelectorAll(".chapters button");
+  const photos = document.querySelectorAll(".device img");
+  function show(index) {
+    chapters.forEach((b,i) => {
+      b.setAttribute("aria-pressed",String(index === i));
+      photos[i].hidden = i !== index;
+    });
   }
+  const story = document.querySelector("#how");
+  const phone = document.querySelector(".device");
+  const motion = matchMedia("(min-width:901px) and (min-height:685px) and (prefers-reduced-motion:no-preference)");
+  let last = -1, queued = false;
+  function render() {
+    queued = false;
+    story.classList.toggle("motion",motion.matches);
+    const span = story.offsetHeight - innerHeight;
+    if (!motion.matches || span <= 0) {
+      phone.style.transform = "";
+      return;
+    }
+    const p = Math.max(0,Math.min(1,-story.getBoundingClientRect().top/span));
+    const index = Math.round(p*2);
+    if (index !== last) show(index);
+    last = index;
+    phone.style.transform = "rotate(" + (p-0.5)*8 + "deg) scale(" + (.94 + .1*Math.sin(Math.PI*p)) + ")";
+  }
+  chapters.forEach((button,index) => button.onclick = () => {
+    show(index);
+    if (motion.matches) window.scrollTo({top:story.offsetTop + (story.offsetHeight-innerHeight)*index/2,behavior:"instant"});
+  });
+  addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(render);}}, {passive:true});
+  addEventListener("resize",render);
+  motion.addEventListener("change",render);
+  render();
 })();

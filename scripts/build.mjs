@@ -7,6 +7,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+const supportEmail = read("assets/config.js").match(/ROADMAP_SUPPORT_EMAIL\s*=\s*"([^"]+)"/)?.[1];
+if (!supportEmail || !/^[\w.+-]+@[\w.-]+$/.test(supportEmail)) throw new Error("Missing support address");
+
 function inline(s) {
   return esc(s)
     .replace(/\{\{SUPPORT_EMAIL\}\}/g, '<span data-support></span>')
@@ -30,7 +33,7 @@ function md(src) {
   return { title, meta, html: out.join("\n") };
 }
 
-const NAV = [["#how", "How it works"], ["#features", "Features"], ["#pricing", "Pricing"], ["#privacy", "Privacy"]];
+const NAV = [["#how", "The app"], ["#pricing", "Pricing"], ["#faq", "FAQ"], ["support/", "Support"]];
 
 function page({ depth, title, description, body }) {
   const up = depth ? "../".repeat(depth) : "./";
@@ -52,13 +55,16 @@ function page({ depth, title, description, body }) {
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="${up}assets/favicon.png">
 <link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
-${depth === 0 ? `<style>${read("assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/ ?([{};,]) ?/g, "$1")}</style>` : `<link rel="stylesheet" href="${up}assets/site.css">`}
+<link rel="stylesheet" href="${up}assets/site.css">
+${depth===0 ? '<link rel="preload" as="image" href="assets/alpenglow.webp">' : ''}
 </head>
-<body>
+<body class="${depth === 0 ? "landing" : "document"}">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="${home}"><img src="${up}assets/favicon.png" alt="" width="28" height="28">Roadmap</a>
-    <ul>${links}<li><a class="btn sm" href="${up}support/">Support</a></li></ul>
+    <a class="brand" href="${home}"><svg width="38" height="32" viewBox="0 0 38 32" fill="none" aria-hidden="true"><path d="M2 27 15 5l6 10 4-6 11 18H2Z" fill="currentColor"/><path d="M12 28q14-7 5-8t-2-8c-1 5 0 5 6 6q11 2-1 10Z" fill="#fff7e6"/></svg>Roadmap</a>
+    <ul id="links">${links}</ul>
+    <a class="btn" href="${home}#access">Get early access <span aria-hidden="true">↗</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8h20M2 16h20"/></svg></button>
   </div>
 </nav>
 <main>
@@ -83,8 +89,8 @@ function write(rel, html) {
   writeFileSync(f, html);
 }
 
-const DESC = "Roadmap turns an assignment into a short checklist, fits it into your week, and keeps your due dates. For high school students on iPhone.";
-write("index.html", page({ depth: 0, title: "Roadmap: know what to work on next", description: DESC, body: read("content/home.html") }));
+const DESC = "Roadmap turns an assignment into a short checklist, fits it into your week, and keeps your due dates. For high school students on iPhone and iPad.";
+write("index.html", page({ depth: 0, title: "Roadmap — Homework planner and focus timer for students", description: DESC, body: read("content/home.html") }));
 
 for (const [slug, desc] of [["privacy", "How Roadmap collects, uses and protects your information."], ["terms", "The terms for using Roadmap."], ["eula", "The license agreement for the Roadmap app."], ["licenses", "Open-source software and AI models used by Roadmap."]]) {
   const d = md(read(`content/${slug}.md`));
@@ -97,7 +103,7 @@ const sup = `<article class="wrap doc"><nav class="toc" aria-label="Policies">${
 write("support/index.html", page({ depth: 1, title: "Support · Roadmap", description: "Get help with Roadmap for iPhone.", body: sup }));
 {
   const t = read("content/eula.md").split("\n").map((l) => l.replace(/^#{1,2} /, "").replace(/\*\*(.+?)\*\*/g, "$1")).join("\n");
-  write("eula.txt", t.replace(/^License Agreement\n/, "LICENSE AGREEMENT\n"));
+  write("eula.txt", t.replaceAll("{{SUPPORT_EMAIL}}", supportEmail).replace(/^License Agreement\n/, "LICENSE AGREEMENT\n"));
 }
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "privacy/", "terms/", "eula/", "licenses/", "support/"].map((p) => `<url><loc>https://carboy285.github.io/roadmap-site/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://carboy285.github.io/roadmap-site/sitemap.xml\n");
