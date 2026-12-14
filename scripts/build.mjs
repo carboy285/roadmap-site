@@ -45,7 +45,7 @@ function page({ depth, title, description, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(description)}">${depth===0 ? '\n<meta name="google-site-verification" content="rUsW-XfMSuAioQAGf4d-FiC2ROlVFPWSSy-ULArb_Bk">' : ''}
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="${esc(title)}">

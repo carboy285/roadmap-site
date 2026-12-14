@@ -7,9 +7,6 @@
       link.textContent = email;
       el.replaceWith(link);
     });
-    const request = document.querySelector("#request");
-    if (request) request.href = "mailto:" + email + "?subject=" + encodeURIComponent("Roadmap early access") +
-      "&body=" + encodeURIComponent("Hi Roadmap, I’d like to try the app. Please let me know when early access opens.");
   }
 
   const menu = document.querySelector(".menu");
