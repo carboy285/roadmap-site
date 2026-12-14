@@ -35,7 +35,7 @@ function md(src) {
 
 const NAV = [["#how", "The app"], ["#pricing", "Pricing"], ["#faq", "FAQ"], ["support/", "Support"]];
 
-function page({ depth, title, description, body }) {
+function page({ depth, title, description, body, path = "" }) {
   const up = depth ? "../".repeat(depth) : "./";
   const home = up;
   const links = NAV.map(([h, l]) => `<li><a href="${home}${h}">${l}</a></li>`).join("");
@@ -46,6 +46,7 @@ function page({ depth, title, description, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">${depth===0 ? '\n<meta name="google-site-verification" content="rUsW-XfMSuAioQAGf4d-FiC2ROlVFPWSSy-ULArb_Bk">' : ''}
+<link rel="canonical" href="https://carboy285.github.io/roadmap-site/${path}">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="${esc(title)}">
@@ -89,18 +90,18 @@ function write(rel, html) {
   writeFileSync(f, html);
 }
 
-const DESC = "Roadmap turns an assignment into a short checklist, fits it into your week, and keeps your due dates. For high school students on iPhone and iPad.";
-write("index.html", page({ depth: 0, title: "Roadmap — Homework planner and focus timer for students", description: DESC, body: read("content/home.html") }));
+const DESC = "Turn a photo or PDF of an assignment into a step-by-step study plan. Roadmap blocks distractions, fits homework around practice, and is free to start on iPhone and iPad.";
+write("index.html", page({ depth: 0, title: "Roadmap: Student Planner — Homework Planner and Focus Timer", description: DESC, body: read("content/home.html") }));
 
 for (const [slug, desc] of [["privacy", "How Roadmap collects, uses and protects your information."], ["terms", "The terms for using Roadmap."], ["eula", "The license agreement for the Roadmap app."], ["licenses", "Open-source software and AI models used by Roadmap."]]) {
   const d = md(read(`content/${slug}.md`));
   const site = slug === "privacy" ? `<h2>This website</h2><p>This website sets no cookies and uses no analytics or advertising trackers. It is hosted on GitHub Pages, which, like any web host, receives your IP address and basic request details in its server logs under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s privacy statement</a>. We don’t receive or use that information.</p>` : "";
   const body = `<article class="wrap doc"><nav class="toc" aria-label="Policies">${[["privacy", "Privacy"], ["terms", "Terms"], ["eula", "License"], ["licenses", "Open source"], ["support", "Support"]].map(([s, l]) => `<a href="../${s}/"${s === slug ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav><h1>${esc(d.title)}</h1>${d.meta ? `<p class="meta">${esc(d.meta)}</p>` : '<p class="meta"></p>'}\n${d.html}${site}</article>`;
-  write(`${slug}/index.html`, page({ depth: 1, title: `${d.title} · Roadmap`, description: desc, body }));
+  write(`${slug}/index.html`, page({ depth: 1, path: `${slug}/`, title: `${d.title} · Roadmap`, description: desc, body }));
 }
 
 const sup = `<article class="wrap doc"><nav class="toc" aria-label="Policies">${[["privacy", "Privacy"], ["terms", "Terms"], ["eula", "License"], ["licenses", "Open source"], ["support", "Support"]].map(([s, l]) => `<a href="../${s}/"${s === "support" ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>${read("content/support.html")}</article>`;
-write("support/index.html", page({ depth: 1, title: "Support · Roadmap", description: "Get help with Roadmap for iPhone.", body: sup }));
+write("support/index.html", page({ depth: 1, path: "support/", title: "Support · Roadmap", description: "Get help with Roadmap for iPhone.", body: sup }));
 {
   const t = read("content/eula.md").split("\n").map((l) => l.replace(/^#{1,2} /, "").replace(/\*\*(.+?)\*\*/g, "$1")).join("\n");
   write("eula.txt", t.replaceAll("{{SUPPORT_EMAIL}}", supportEmail).replace(/^License Agreement\n/, "LICENSE AGREEMENT\n"));
