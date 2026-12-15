@@ -134,17 +134,28 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 .doc .toc a[aria-current] { background: var(--ink); color: var(--bg); box-shadow: none; }
 .brand img{border-radius:23%}
 a[href^="mailto:"]{overflow-wrap:anywhere}
-#preview{background:linear-gradient(145deg,#070e17,#142840 65%,#121f39);color:#f5f7f8}
-.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+#preview{padding-block:clamp(56px,6vw,96px);background:linear-gradient(145deg,#070e17,#142840 65%,#121f39);color:#f5f7f8}
+
+.preview-grid{display:grid;grid-template-columns:1fr minmax(150px,18%) minmax(220px,26%);column-gap:4%;align-items:center}
+.preview-copy{align-self:end}
+.focus-copy{align-self:start}
 #preview .eyebrow,#preview em{color:#96e6ff}
 #preview p:not(.eyebrow){color:#d9e6f2}
-#preview h3{margin-top:2em;font-size:clamp(23px,2.1vw,32px);letter-spacing:-.04em}
-.preview-art{position:relative;width:min(100%,490px);margin:auto}
-.focus-shot,.watch-shot{display:block;height:auto;border:5px solid black;box-shadow:0 0 0 2px #728394,0 24px 52px #0006}
-.focus-shot{width:63%;margin-left:auto;border-radius:16% / 7.4%}
-.watch-shot{position:absolute;width:44%;left:-2%;bottom:6%;background:#000;padding:6% 3.5%;border-radius:22%}
-@media(max-width:700px){
-  .preview-grid{display:flex;flex-direction:column;gap:30px}
-  .preview-art{width:min(96%,385px)}
-  .preview-copy{width:100%}
+#preview h3{margin-top:1em;font-size:clamp(23px,2.1vw,32px);letter-spacing:-.04em}
+#preview figure{text-align:center;justify-self:center}
+#preview figcaption{font-size:14px;color:#aec4d7;margin-top:18px}
+.watch-preview{grid-area:1 / 2 / 3 / 3;width:min(100%,204px)}
+.phone-preview{grid-area:1 / 3 / 3 / 4;width:min(100%,268px,33svh)}
+.focus-shot,.watch-shot{display:block;width:100%;background:#000;border:5px solid black;box-shadow:0 0 0 2px #728394,0 24px 52px #0006}
+.focus-shot{border-radius:16% / 7.4%}
+.watch-shot{padding:13% 6%;border-radius:23%}
+@media(max-width:1000px){
+  .preview-grid{grid-template-columns:1fr 1fr;gap:32px 5%}
+  .preview-copy,.focus-copy{align-self:center}
+  .watch-preview,.phone-preview{grid-area:auto}
+}
+@media(max-width:660px){
+  .preview-grid{grid-template-columns:100%;gap:20px}
+  #preview h3{font-size:29px}
+  .phone-preview{width:min(86%,268px)}
 }

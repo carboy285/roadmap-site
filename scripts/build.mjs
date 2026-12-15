@@ -1,11 +1,19 @@
 // Builds the static pages. Run: node scripts/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// A returning visitor must get the styles and scripts that match this HTML.
+function asset(name) {
+  const path = "assets/" + name;
+  const version = createHash("sha256").update(readFileSync(join(root, path))).digest("hex").slice(0, 12);
+  return path + "?v=" + version;
+}
 
 const supportEmail = read("assets/config.js").match(/ROADMAP_SUPPORT_EMAIL\s*=\s*"([^"]+)"/)?.[1];
 if (!supportEmail || !/^[\w.+-]+@[\w.-]+$/.test(supportEmail)) throw new Error("Missing support address");
@@ -52,17 +60,17 @@ function page({ depth, title, description, body, path = "" }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://carboy285.github.io/roadmap-site/assets/icon-512.png">
+<meta property="og:image" content="https://carboy285.github.io/roadmap-site/${asset("icon-512.png")}">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="${up}assets/favicon.png">
-<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="${up}assets/site.css">
+<link rel="icon" type="image/png" href="${up}${asset("favicon.png")}">
+<link rel="apple-touch-icon" href="${up}${asset("apple-touch-icon.png")}">
+<link rel="stylesheet" href="${up}${asset("site.css")}">
 ${depth===0 ? '<link rel="preload" as="image" href="assets/alpenglow.webp">' : ''}
 </head>
 <body class="${depth === 0 ? "landing" : "document"}">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="${home}"><img src="${up}assets/icon-192.png" width="38" height="38" alt="">Roadmap</a>
+    <a class="brand" href="${home}"><img src="${up}${asset("icon-192.png")}" width="38" height="38" alt="">Roadmap</a>
     <ul id="links">${links}</ul>
     <a class="btn" href="${home}#access">Get early access <span aria-hidden="true">↗</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -77,7 +85,7 @@ ${body.replaceAll('<span data-support></span>', `<a href="mailto:${supportEmail}
     <nav aria-label="Footer"><a href="${up}privacy/">Privacy</a><a href="${up}terms/">Terms</a><a href="${up}eula/">License</a><a href="${up}licenses/">Open source</a><a href="${up}support/">Support</a></nav>
   </div>
 </footer>
-<script src="${up}assets/site.js" defer></script>
+<script src="${up}${asset("site.js")}" defer></script>
 </body>
 </html>
 `;
