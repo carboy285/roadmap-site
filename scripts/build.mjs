@@ -62,22 +62,21 @@ ${depth===0 ? '<link rel="preload" as="image" href="assets/alpenglow.webp">' : '
 <body class="${depth === 0 ? "landing" : "document"}">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="${home}"><svg width="38" height="32" viewBox="0 0 38 32" fill="none" aria-hidden="true"><path d="M2 27 15 5l6 10 4-6 11 18H2Z" fill="currentColor"/><path d="M12 28q14-7 5-8t-2-8c-1 5 0 5 6 6q11 2-1 10Z" fill="#fff7e6"/></svg>Roadmap</a>
+    <a class="brand" href="${home}"><img src="${up}assets/icon-192.png" width="38" height="38" alt="">Roadmap</a>
     <ul id="links">${links}</ul>
     <a class="btn" href="${home}#access">Get early access <span aria-hidden="true">↗</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8h20M2 16h20"/></svg></button>
   </div>
 </nav>
 <main>
-${body.replace(/(href|src)="(?!https?:|#|\.\.\/|\.\/|mailto:)/g, `$1="${depth ? up : ""}`)}
+${body.replaceAll('<span data-support></span>', `<a href="mailto:${supportEmail}">${supportEmail}</a>`).replace(/(href|src)="(?!https?:|#|\.\.\/|\.\/|mailto:)/g, `$1="${depth ? up : ""}`)}
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 Roadmap. Not affiliated with or endorsed by Apple, Google, Instructure or your school. Apple, iPhone, App Store and Apple Intelligence are trademarks of Apple Inc. Google and Google Classroom are trademarks of Google LLC. Canvas is a trademark of Instructure, Inc.</span>
+    <span>© 2026 Roadmap. Not affiliated with or endorsed by Apple, Google, Instructure or your school. Apple, Apple Watch, iPhone, App Store and Apple Intelligence are trademarks of Apple Inc. Google and Google Classroom are trademarks of Google LLC. Canvas is a trademark of Instructure, Inc.</span>
     <nav aria-label="Footer"><a href="${up}privacy/">Privacy</a><a href="${up}terms/">Terms</a><a href="${up}eula/">License</a><a href="${up}licenses/">Open source</a><a href="${up}support/">Support</a></nav>
   </div>
 </footer>
-<script src="${up}assets/config.js" defer></script>
 <script src="${up}assets/site.js" defer></script>
 </body>
 </html>

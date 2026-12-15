@@ -1,14 +1,4 @@
 (() => {
-  const email = window.ROADMAP_SUPPORT_EMAIL?.trim();
-  if (email) {
-    document.querySelectorAll("[data-support]").forEach(el => {
-      const link = document.createElement("a");
-      link.href = "mailto:" + email;
-      link.textContent = email;
-      el.replaceWith(link);
-    });
-  }
-
   const menu = document.querySelector(".menu");
   const toggle = open => {
     menu.setAttribute("aria-expanded", String(open));
