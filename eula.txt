@@ -32,9 +32,9 @@ Ending this agreement
 
 This agreement lasts until it ends. It ends if you break it, or when you delete the app and your account. We may stop offering the app at any time. When it ends, stop using the app and delete your copies.
 
-Support
+Updates
 
-Contact us at bsimpson2850@gmail.com. We may update or change the app and may change this agreement. If a change is meaningful, we'll tell you in the app.
+We may update or change the app and may change this agreement. If a change is meaningful, we'll tell you in the app.
 
 No warranty
 
@@ -52,6 +52,6 @@ You confirm that you aren't located in a country under a U.S. Government embargo
 
 Apple and its subsidiaries are third-party beneficiaries of this agreement. When you accept it, Apple has the right to enforce it against you as a third-party beneficiary.
 
-Contact
+Support and contact
 
-bsimpson2850@gmail.com
+For help, visit https://carboy285.github.io/roadmap-site/support/ or use the contact information in Roadmap under Settings → About → Privacy Policy.

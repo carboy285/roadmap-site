@@ -15,12 +15,8 @@ function asset(name) {
   return path + "?v=" + version;
 }
 
-const supportEmail = read("assets/config.js").match(/ROADMAP_SUPPORT_EMAIL\s*=\s*"([^"]+)"/)?.[1];
-if (!supportEmail || !/^[\w.+-]+@[\w.-]+$/.test(supportEmail)) throw new Error("Missing support address");
-
 function inline(s) {
   return esc(s)
-    .replace(/\{\{SUPPORT_EMAIL\}\}/g, '<span data-support></span>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
 }
@@ -77,7 +73,7 @@ ${depth===0 ? '<link rel="preload" as="image" href="assets/alpenglow.webp">' : '
   </div>
 </nav>
 <main>
-${body.replaceAll('<span data-support></span>', `<a href="mailto:${supportEmail}">${supportEmail}</a>`).replace(/(href|src)="(?!https?:|#|\.\.\/|\.\/|mailto:)/g, `$1="${depth ? up : ""}`)}
+${body.replace(/(href|src)="(?!https?:|#|\.\.\/|\.\/)/g, `$1="${depth ? up : ""}`)}
 </main>
 <footer>
   <div class="wrap">
@@ -111,7 +107,7 @@ const sup = `<article class="wrap doc"><nav class="toc" aria-label="Policies">${
 write("support/index.html", page({ depth: 1, path: "support/", title: "Support · Roadmap", description: "Get help with Roadmap for iPhone.", body: sup }));
 {
   const t = read("content/eula.md").split("\n").map((l) => l.replace(/^#{1,2} /, "").replace(/\*\*(.+?)\*\*/g, "$1")).join("\n");
-  write("eula.txt", t.replaceAll("{{SUPPORT_EMAIL}}", supportEmail).replace(/^License Agreement\n/, "LICENSE AGREEMENT\n"));
+  write("eula.txt", t.replace(/^License Agreement\n/, "LICENSE AGREEMENT\n"));
 }
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "privacy/", "terms/", "eula/", "licenses/", "support/"].map((p) => `<url><loc>https://carboy285.github.io/roadmap-site/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://carboy285.github.io/roadmap-site/sitemap.xml\n");

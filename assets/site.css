@@ -133,7 +133,6 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 .doc .toc a { text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0.9rem; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
 .doc .toc a[aria-current] { background: var(--ink); color: var(--bg); box-shadow: none; }
 .brand img{border-radius:23%}
-a[href^="mailto:"]{overflow-wrap:anywhere}
 #preview{padding-block:clamp(56px,6vw,96px);background:linear-gradient(145deg,#070e17,#142840 65%,#121f39);color:#f5f7f8}
 
 .preview-grid{display:grid;grid-template-columns:1fr minmax(150px,18%) minmax(220px,26%);column-gap:4%;align-items:center}

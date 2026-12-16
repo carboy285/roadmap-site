@@ -2,7 +2,7 @@
 
 Effective November 23, 2026
 
-These terms govern your use of Roadmap. By creating an account or using the app you agree to them. Questions go to {{SUPPORT_EMAIL}}.
+These terms govern your use of Roadmap. By creating an account or using the app you agree to them.
 
 ## Who can use Roadmap
 
@@ -46,4 +46,4 @@ We may update these terms. If a change is meaningful, we'll tell you in the app.
 
 ## Contact
 
-{{SUPPORT_EMAIL}}
+To contact us, open **Settings → About → Privacy Policy** in Roadmap and tap the email address near the top.

@@ -2,11 +2,11 @@
 
 Effective November 23, 2026
 
-Roadmap helps students turn assignments into a step-by-step plan. This policy explains what Roadmap collects, why, who else sees it, and how to delete it. Questions go to {{SUPPORT_EMAIL}}.
+Roadmap helps students turn assignments into a step-by-step plan. This policy explains what Roadmap collects, why, who else sees it, and how to delete it. For questions or privacy requests, use the contact information in Roadmap under **Settings → About → Privacy Policy**.
 
 ## Who can use Roadmap
 
-Roadmap is for people 13 and older. We don't knowingly collect information from anyone under 13. If you are under 13, don't create an account. If we learn that an account belongs to a child under 13, we delete it and its data. A parent or guardian who believes this has happened can write to {{SUPPORT_EMAIL}}.
+Roadmap is for people 13 and older. We don't knowingly collect information from anyone under 13. If you are under 13, don't create an account. If we learn that an account belongs to a child under 13, we delete it and its data. A parent or guardian who believes this has happened can contact us using the details above.
 
 ## What we collect
 
@@ -64,11 +64,11 @@ They process data for us under their own terms and may not use it for their own 
 
 ## Keeping and deleting your data
 
-We keep your plan while your account exists. To delete everything, open **Settings, Account, Delete Roadmap account** and type your email to confirm. Deletion removes your plan, Classroom and Canvas connections, notification tokens, share links and subscription records from our systems, and revokes Roadmap's access to your Google and Apple accounts. If you made your account in Roadmap with an email and password, deletion also deletes your sign-in record. If you sign in with Apple or Google, or we can't confirm that only Roadmap uses your sign-in, we don't delete the sign-in record, because other services may share it. We remove Roadmap's data and access, and the record stays with Apple or Google and our sign-in provider. Copies in database backups are overwritten as backups rotate out. You can also email {{SUPPORT_EMAIL}} and we'll delete your account for you.
+We keep your plan while your account exists. To delete everything, open **Settings, Account, Delete Roadmap account** and type your email to confirm. Deletion removes your plan, Classroom and Canvas connections, notification tokens, share links and subscription records from our systems, and revokes Roadmap's access to your Google and Apple accounts. If you made your account in Roadmap with an email and password, deletion also deletes your sign-in record. If you sign in with Apple or Google, or we can't confirm that only Roadmap uses your sign-in, we don't delete the sign-in record, because other services may share it. We remove Roadmap's data and access, and the record stays with Apple or Google and our sign-in provider. Copies in database backups are overwritten as backups rotate out. You can also ask us to delete your account using the contact information above.
 
 ## Your choices and rights
 
-You can view and edit your plan in the app, disconnect Classroom or Canvas, turn off notifications, turn off cloud AI, turn off reminders and calendar access, and delete your account. Depending on where you live, including under California and EU law, you may have the right to access, correct, delete or receive a copy of your data. Email {{SUPPORT_EMAIL}} and we'll respond within 30 days.
+You can view and edit your plan in the app, disconnect Classroom or Canvas, turn off notifications, turn off cloud AI, turn off reminders and calendar access, and delete your account. Depending on where you live, including under California and EU law, you may have the right to access, correct, delete or receive a copy of your data. Send your request using the contact information above and we'll respond within 30 days.
 
 ## Security
 
