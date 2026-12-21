@@ -73,7 +73,7 @@ ${depth===0 ? '<link rel="preload" as="image" href="assets/alpenglow.webp">' : '
   </div>
 </nav>
 <main>
-${body.replace(/(href|src)="(?!https?:|#|\.\.\/|\.\/)/g, `$1="${depth ? up : ""}`)}
+${body.replace(/(href|src)="(?!https?:|mailto:|#|\.\.\/|\.\/)/g, `$1="${depth ? up : ""}`)}
 </main>
 <footer>
   <div class="wrap">
